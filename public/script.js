@@ -12,6 +12,9 @@ async function loadBarang() {
         <button onclick="hapus(${b.id})" class="btn btn-danger btn-sm">
           Hapus
         </button>
+        <button onclick="edit(${b.id})" class="btn btn-primary btn-sm">
+          Edit
+        </button>
       </td>
     </tr>
   `).join("");
@@ -37,6 +40,8 @@ async function hapus(id) {
   await fetch(`/barang/${id}`, { method: "DELETE" });
   loadBarang();
 }
+
+
 
 if (document.getElementById("list")) loadBarang();
 
